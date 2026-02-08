@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>굿데이홈케어 기술지원센터</title>
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; margin: 0; padding: 0; background-color: #F5F8F1; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; background: #fff; min-height: 100vh; display: flex; flex-direction: column; box-shadow: 0 0 20px rgba(0,0,0,0.05); }
+        .header { text-align: center; padding: 25px 0; background-color: #F5F8F1; border-bottom: 1px solid #dcebd6; }
+        .logo-img { max-width: 180px; height: auto; display: block; margin: 0 auto 10px auto; mix-blend-mode: multiply; }
+        .header-title { font-size: 20px; font-weight: 900; color: #2c7a38; margin: 0; letter-spacing: -0.5px; }
+        .search-group { position: sticky; top: 0; background: #F5F8F1; padding: 15px 20px; z-index: 100; border-bottom: 1px solid #dcebd6; box-shadow: 0 4px 10px rgba(0,0,0,0.03); }
+        .brand-select { width: 100%; padding: 12px; margin-bottom: 8px; font-size: 16px; border: 2px solid #a5cba7; border-radius: 8px; font-weight: bold; color: #333; background-color: #fff; }
+        .search-box { width: 100%; padding: 15px; font-size: 16px; border: 2px solid #2c7a38; border-radius: 8px; box-sizing: border-box; outline: none; background-color: #fff; transition: 0.3s; }
+        .search-box:focus { box-shadow: 0 0 0 3px rgba(44,122,56,0.2); }
+        .content { padding: 20px; flex: 1; background-color: #f8f9fa; }
+        .result-card { background-color: #fff; padding: 20px; border-radius: 12px; margin-bottom: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border-left: 6px solid #ddd; animation: fadeIn 0.3s; }
+        .card-samsung { border-left-color: #1428a0; } .card-lg { border-left-color: #a50034; }
+        .card-carrier { border-left-color: #004b8d; } .card-winia { border-left-color: #00a9e0; }
+        .card-classe { border-left-color: #2c3e50; }
+        .bg-classe { background: #2c3e50; }
+        .card-header { display: flex; align-items: center; margin-bottom: 10px; }
+        .brand-badge { font-size: 11px; color: white; padding: 4px 10px; border-radius: 4px; font-weight: 800; text-transform: uppercase; margin-right: 10px; }
+        .badge-samsung { background-color: #1428a0; } .badge-lg { background-color: #a50034; }
+        .badge-carrier { background-color: #004b8d; } .badge-winia { background-color: #00a9e0; }
+        .code { font-weight: 900; color: #222; font-size: 1.6em; letter-spacing: -0.5px; }
+        .cause { color: #444; font-size: 16px; margin-bottom: 12px; line-height: 1.4; font-weight: 600; border-bottom: 1px solid #f0f0f0; padding-bottom: 10px; }
+        .solution { background-color: #f1f8e9; color: #2e7d32; padding: 12px; border-radius: 8px; font-size: 14px; font-weight: bold; line-height: 1.6; white-space: pre-line; }
+        .empty-msg { text-align: center; color: #888; margin-top: 50px; font-size: 15px; line-height: 1.6; }
+        .footer { background-color: #2c3e50; color: #ecf0f1; padding: 40px 20px; text-align: center; font-size: 13px; line-height: 1.6; }
+        .contact-btn { display: inline-block; margin-top: 15px; padding: 10px 20px; background-color: #f1c40f; color: #2c3e50; text-decoration: none; border-radius: 30px; font-weight: 800; box-shadow: 0 4px 0 #c09e0b; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header class="header">
+        <img src="logo.png" alt="굿데이홈케어 로고" class="logo-img">
+        <h2 class="header-title">🔧 에러코드 해결사</h2>
+    </header>
+    <div class="search-group">
+        <select id="brandSelect" class="brand-select" onchange="filterCodes()">
+            <option value="all">전체 브랜드 보기</option>
+            <option value="Samsung">삼성전자 (Samsung)</option>
+            <option value="LG">LG전자 (LG)</option>
+            <option value="Carrier">캐리어 (Carrier)</option>
+            <option value="Winia">위니아 (Winia)</option>
+            <option value="Classe">클라쎄 (Classe)</option>
+        </select>
+        <input type="text" id="searchInput" class="search-box" placeholder="코드 검색 (예: E101, CH05)..." onkeyup="filterCodes()">
+    </div>
+    <div class="content" id="resultList"></div>
+    <footer class="footer">
+        <div style="margin-bottom: 20px;">
+            <strong style="color:#fbc02d; font-size:16px;">🤝 비즈니스 파트너십</strong><br>
+            <p style="font-size: 13px; color: #ddd; margin: 10px 0;">
+                에어컨 분해청소 교육 / 지점 가맹 문의<br>
+                기업 협업 및 전국 제휴 제안을 환영합니다.
+            </p>
+            <a href="hahamamboo@naver.com" class="contact-btn" style="background:#fff; color:#333; margin-bottom: 5px;">
+                ✉️ 이메일로 제휴 제안하기
+            </a><br>
+            <a href="tel:010-9930-6727" class="contact-btn">
+                📞 교육/지점 문의 상담
+            </a>
+        </div>
+        <div style="border-top: 1px solid #444; padding-top: 15px; font-size: 11px; color: #bbb;">
+            <strong>굿데이홈케어 기술지원팀</strong> | 대표: 권기현<br>
+            (주)세이프클린환경 파트너사
+        </div>
+    </footer>
+
+</div>
+
+<script>
+    // [삼성전자 데이터 전체]
+    const samsungData = [
+        // C-Code (신형 통신/인버터)
+        { brand: "Samsung", code: "C101", cause: "실내외기 통신 에러", solution: "전원 리셋, 통신선(F1,F2) 확인" },
+        { brand: "Samsung", code: "C102", cause: "실외기 통신 응답 없음", solution: "실외기 전원 및 통신선 점검" },
+        { brand: "Samsung", code: "C108", cause: "주소 중복 에러", solution: "설치 옵션 주소 재설정" },
+        { brand: "Samsung", code: "C121", cause: "실내 온도 센서 에러", solution: "센서 교체(10kΩ)" },
+        { brand: "Samsung", code: "C122", cause: "EVA 입구 센서 에러", solution: "센서 교체(10kΩ)" },
+        { brand: "Samsung", code: "C123", cause: "EVA 출구 센서 에러", solution: "센서 교체(10kΩ)" },
+        { brand: "Samsung", code: "C144", cause: "입구 센서(2차) 에러", solution: "센서 점검" },
+        { brand: "Samsung", code: "C145", cause: "출구 센서(2차) 에러", solution: "센서 점검" },
+        { brand: "Samsung", code: "C154", cause: "실내 팬 에러(상)", solution: "모터/PCB 점검" },
+        { brand: "Samsung", code: "C155", cause: "실내 팬 에러(중)", solution: "모터/PCB 점검" },
+        { brand: "Samsung", code: "C161", cause: "혼용 운전 에러", solution: "운전 모드 통일" },
+        { brand: "Samsung", code: "C163", cause: "옵션 설정 에러", solution: "옵션 코드 재입력" },
+        { brand: "Samsung", code: "C176", cause: "실내 팬 에러(하)", solution: "모터/PCB 점검" },
+        { brand: "Samsung", code: "C201", cause: "트래킹 실패", solution: "실내기 수/통신선 확인" },
+        { brand: "Samsung", code: "C202", cause: "통신 에러", solution: "통신선 확인" },
+        { brand: "Samsung", code: "C203", cause: "인버터 통신 에러", solution: "실외기 PCB 통신선 확인" },
+        { brand: "Samsung", code: "C320", cause: "OLP 센서 에러", solution: "압축기 과열/센서 점검" },
+        { brand: "Samsung", code: "C403", cause: "제상 운전/동결", solution: "냉매 부족/제상 불량" },
+        { brand: "Samsung", code: "C404", cause: "과부하 보호", solution: "실외기실 환기/세척" },
+        { brand: "Samsung", code: "C416", cause: "토출 온도 과상승", solution: "냉매 부족/EEV 막힘" },
+        { brand: "Samsung", code: "C422", cause: "EEV 막힘", solution: "EEV 점검/교체" },
+        { brand: "Samsung", code: "C440", cause: "난방 금지(고온)", solution: "정상 동작" },
+        { brand: "Samsung", code: "C441", cause: "냉방 금지(저온)", solution: "정상 동작" },
+        { brand: "Samsung", code: "C458", cause: "실외 팬 에러", solution: "팬 모터/콘덴서 확인" },
+        { brand: "Samsung", code: "C461", cause: "인버터 기동 실패", solution: "압축기 점검" },
+        { brand: "Samsung", code: "C462", cause: "전전류 제어(과전류)", solution: "과부하/전압 확인" },
+        { brand: "Samsung", code: "C463", cause: "OLP 보호 제어", solution: "과부하/냉매 부족 확인" },
+        { brand: "Samsung", code: "C464", cause: "IPM 모듈 에러", solution: "설치환경/방열판/PCB 확인" },
+        { brand: "Samsung", code: "C466", cause: "DC링크 전압 에러", solution: "전압 220V/380V 확인" },
+        { brand: "Samsung", code: "C469", cause: "DC 링크 전압 센서 에러", solution: "DC 전압 센서 점검" },
+        { brand: "Samsung", code: "C473", cause: "압축기 구속", solution: "압축기 고착 확인" },
+        { brand: "Samsung", code: "C479", cause: "4way 밸브 오결선", solution: "사방변 배선 확인" },
+        { brand: "Samsung", code: "C488", cause: "입력 전압 센서 에러", solution: "전압 센서 점검" },
+        { brand: "Samsung", code: "C491", cause: "팬 PCB 에러", solution: "PCB 점검/교체" },
+        { brand: "Samsung", code: "C500", cause: "IPM 과열", solution: "방열판 청소/설치환경 점검" },
+        { brand: "Samsung", code: "C554", cause: "냉매 부족", solution: "누설 탐지 및 완충" },
+        { brand: "Samsung", code: "C555", cause: "오일 회수 운전", solution: "정상 동작 (고장 아님)" },
+        { brand: "Samsung", code: "C562", cause: "옵션 에러 (중복)", solution: "실외기 옵션 재설정" },
+        { brand: "Samsung", code: "C570", cause: "부트 코드 에러", solution: "실외기 PCB 교체" },
+        { brand: "Samsung", code: "C574", cause: "냉매 누설(진공)", solution: "누설 수리" },
+        { brand: "Samsung", code: "C590", cause: "인버터 EEPROM 체크썸", solution: "인버터 PCB 불량/교체" },
+        { brand: "Samsung", code: "C591", cause: "인버터 2 통신 에러", solution: "통신선/PCB 확인" },
+        { brand: "Samsung", code: "C592", cause: "인버터 3 통신 에러", solution: "통신선/PCB 확인" },
+        { brand: "Samsung", code: "C593", cause: "인버터 4 통신 에러", solution: "통신선/PCB 확인" },
+        { brand: "Samsung", code: "C594", cause: "팬 1 통신 에러", solution: "팬 PCB/통신선 확인" },
+        { brand: "Samsung", code: "C595", cause: "팬 2 통신 에러", solution: "팬 PCB/통신선 확인" },
+        { brand: "Samsung", code: "C596", cause: "팬 3 통신 에러", solution: "팬 PCB/통신선 확인" },
+        { brand: "Samsung", code: "C601", cause: "유선 리모컨 통신 에러", solution: "통신선/리모컨 점검" },
+        { brand: "Samsung", code: "C604", cause: "트래킹 에러", solution: "통신선 노이즈/결선 확인" },
+
+        // E-Code (기존 통신/센서/설치)
+        { brand: "Samsung", code: "E101", cause: "실내기 ↔ 실외기 통신 에러", solution: "전원 리셋, 통신선(V1, V2) 확인" },
+        { brand: "Samsung", code: "E102", cause: "실외기 ↔ 실내기 통신 불량", solution: "실외기 전원 및 통신선 점검" },
+        { brand: "Samsung", code: "E108", cause: "통신 주소 중복 에러", solution: "옵션 설정으로 주소 변경 필요" },
+        { brand: "Samsung", code: "E109", cause: "주소 설정 미완료", solution: "실내기 주소 재설정 필요" },
+        { brand: "Samsung", code: "E110", cause: "EEPROM 데이터 통신 에러", solution: "PCB 교체 요망" },
+        { brand: "Samsung", code: "E120", cause: "실내외기 설정 타입 불일치", solution: "설치 옵션 코드 확인" },
+        { brand: "Samsung", code: "E121", cause: "실내기 온도 센서 에러 (Room)", solution: "흡입 센서(10kΩ) 교체" },
+        { brand: "Samsung", code: "E122", cause: "실내기 배관 입구 센서 에러", solution: "EVA In 센서(10kΩ) 교체" },
+        { brand: "Samsung", code: "E123", cause: "실내기 배관 출구 센서 에러", solution: "EVA Out 센서(10kΩ) 교체" },
+        { brand: "Samsung", code: "E124", cause: "실내기 통신 에러 (SPI)", solution: "SPI 이오나이저 점검" },
+        { brand: "Samsung", code: "E126", cause: "토출구 댐퍼 에러", solution: "댐퍼 모터 동작 확인" },
+        { brand: "Samsung", code: "E128", cause: "실내기 공기청정기 센서 에러", solution: "먼지거름필터 센서 점검" },
+        { brand: "Samsung", code: "E129", cause: "실내기 PM1.0 센서 에러", solution: "PM1.0 센서 연결 확인" },
+        { brand: "Samsung", code: "E130", cause: "실내기 공기청정기 배선 미감지", solution: "배선 확인" },
+        { brand: "Samsung", code: "E131", cause: "보조 히터 센서 에러", solution: "히터 센서 점검" },
+        { brand: "Samsung", code: "E132", cause: "실내기 배관 센서(Sub) 에러", solution: "보조 배관 센서 점검" },
+        { brand: "Samsung", code: "E133", cause: "실내기 배관 센서(Sub2) 에러", solution: "보조 배관 센서 점검" },
+        { brand: "Samsung", code: "E134", cause: "셔터 센서 에러", solution: "전면 패널 셔터 점검" },
+        { brand: "Samsung", code: "E135", cause: "보조 팬 모터 에러", solution: "보조 팬 점검" },
+        { brand: "Samsung", code: "E137", cause: "VOC 센서 에러", solution: "공기질 센서 점검" },
+        { brand: "Samsung", code: "E138", cause: "가스 센서 에러", solution: "가스 감지 센서 확인" },
+        { brand: "Samsung", code: "E139", cause: "ERV CO2 센서 에러", solution: "CO2 센서 점검" },
+        { brand: "Samsung", code: "E140", cause: "먼지 센서 통신 에러", solution: "PM1.0 센서 연결 확인" },
+        { brand: "Samsung", code: "E141", cause: "IAQ CO2 센서 에러", solution: "CO2 센서 점검" },
+        { brand: "Samsung", code: "E142", cause: "습도 센서 에러", solution: "습도 센서 커넥터 확인" },
+        { brand: "Samsung", code: "E143", cause: "재실 센서 에러", solution: "인체 감지 센서 점검" },
+        { brand: "Samsung", code: "E144", cause: "실내기 Eva2_in 센서 에러", solution: "2차 열교환기 입구 센서 점검" },
+        { brand: "Samsung", code: "E145", cause: "실내기 Eva2_out 센서 에러", solution: "2차 열교환기 출구 센서 점검" },
+        { brand: "Samsung", code: "E146", cause: "EEV Inlet 센서 에러", solution: "EEV 입구 센서 점검" },
+        { brand: "Samsung", code: "E147", cause: "실내 Eva2_in 센서 이탈", solution: "센서 홀더 고정 확인" },
+        { brand: "Samsung", code: "E148", cause: "실내 Eva2_out 센서 이탈", solution: "센서 홀더 고정 확인" },
+        { brand: "Samsung", code: "E149", cause: "AHU Master 센서 설정 에러", solution: "AHU 센서 옵션 확인" },
+        { brand: "Samsung", code: "E150", cause: "실내기 팽창밸브 열림 고착", solution: "EEV 교체" },
+        { brand: "Samsung", code: "E151", cause: "실내기 EEV 열림 고착", solution: "EEV 밸브 교체" },
+        { brand: "Samsung", code: "E152", cause: "실내기 EEV 닫힘 고착", solution: "EEV 밸브 교체" },
+        { brand: "Samsung", code: "E153", cause: "실내기 플로트 스위치 감지 (누수)", solution: "드레인 펌프 및 배수관 확인" },
+        { brand: "Samsung", code: "E154", cause: "상단 실내 팬 모터 에러", solution: "팬 모터 교체" },
+        { brand: "Samsung", code: "E155", cause: "중단 실내 팬 모터 에러", solution: "중단 팬 모터 점검" },
+        { brand: "Samsung", code: "E156", cause: "실내 EEV2 열림 고장", solution: "EEV2 밸브 교체" },
+        { brand: "Samsung", code: "E157", cause: "실내 EEV2 닫힘 고장", solution: "EEV2 밸브 교체" },
+        { brand: "Samsung", code: "E158", cause: "전면 패널 구동 에러", solution: "패널 모터 점검" },
+        { brand: "Samsung", code: "E159", cause: "후면 패널 구동 에러", solution: "패널 모터 점검" },
+        { brand: "Samsung", code: "E160", cause: "실내기 펌프 구속 에러", solution: "드레인 펌프 이물질 확인" },
+        { brand: "Samsung", code: "E161", cause: "혼용 운전 에러", solution: "냉방/난방 모드 통일" },
+        { brand: "Samsung", code: "E162", cause: "실내기 EEPROM 에러", solution: "PCB 교체 또는 옵션 재입력" },
+        { brand: "Samsung", code: "E163", cause: "옵션 설정 에러", solution: "리모컨으로 옵션 코드 재설정" },
+        { brand: "Samsung", code: "E164", cause: "특별 옵션 설정 에러", solution: "옵션 코드 재입력" },
+        { brand: "Samsung", code: "E165", cause: "전기히터 토출온도 에러", solution: "전기히터 과열 확인" },
+        { brand: "Samsung", code: "E166", cause: "전기히터 관련 무풍에러", solution: "릴레이 점검" },
+        { brand: "Samsung", code: "E168", cause: "필터 청소 알림 에러", solution: "필터 리셋 필요" },
+        { brand: "Samsung", code: "E169", cause: "AHU EEV 고장검지", solution: "AHU EEV 점검" },
+        { brand: "Samsung", code: "E170", cause: "화씨/섭씨 혼용 에러", solution: "리모컨 설정 확인" },
+        { brand: "Samsung", code: "E176", cause: "하단 실내 팬 모터 에러", solution: "하단 팬 모터 점검" },
+        { brand: "Samsung", code: "E186", cause: "SPI 피드백 에러", solution: "이오나이저 작동 확인" },
+        { brand: "Samsung", code: "E187", cause: "Kic 필터 에러", solution: "필터 교체 및 점검" },
+        { brand: "Samsung", code: "E190", cause: "파이프 점검 에러 (Eva In)", solution: "배관 온도 변화 없음. 밸브 확인" },
+        { brand: "Samsung", code: "E191", cause: "파이프 점검 에러 (Eva Out)", solution: "배관 온도 변화 없음. 밸브 확인" },
+        { brand: "Samsung", code: "E192", cause: "실내기 커버 열림", solution: "그릴/커버 닫힘 확인" },
+        { brand: "Samsung", code: "E193", cause: "패널 통신 에러", solution: "패널 PCB 연결선 확인" },
+        { brand: "Samsung", code: "E194", cause: "패널 EEPROM 에러", solution: "패널 PCB 교체" },
+        { brand: "Samsung", code: "E196", cause: "PM10 센서 에러", solution: "먼지 센서 점검" },
+        { brand: "Samsung", code: "E197", cause: "PM2.5 센서 에러", solution: "먼지 센서 점검" },
+        { brand: "Samsung", code: "E198", cause: "Thermal Fuse 에러", solution: "터미널 블록 과열 점검" },
+        { brand: "Samsung", code: "E201", cause: "실외기 트래킹 에러", solution: "실내기 수 및 통신선 확인" },
+        { brand: "Samsung", code: "E202", cause: "실내기 통신 에러", solution: "통신선 연결 점검" },
+        { brand: "Samsung", code: "E203", cause: "실외기 인버터 마이컴 통신 에러", solution: "Main PCB ↔ Inverter PCB 통신선" },
+        { brand: "Samsung", code: "E204", cause: "MCU 통신 에러", solution: "MCU와 실외기 간 통신 확인" },
+        { brand: "Samsung", code: "E205", cause: "실외기 인버터 PCB 통신 불량", solution: "메인-인버터 통신선 점검" },
+        { brand: "Samsung", code: "E206", cause: "실외기 EEPROM 통신 불량", solution: "PCB 점검" },
+        { brand: "Samsung", code: "E210", cause: "MCU 통신 불능", solution: "MCU 전원/통신선 확인" },
+        { brand: "Samsung", code: "E211", cause: "분기구 연결 에러", solution: "냉매 배관 연결 확인" },
+        { brand: "Samsung", code: "E213", cause: "실내기 대수 불일치", solution: "MCU/실내기 주소 설정 확인" },
+        { brand: "Samsung", code: "E214", cause: "MCU 대수 설정 에러", solution: "실외기 옵션 설정 확인" },
+        { brand: "Samsung", code: "E215", cause: "실내기 주소 설정 에러 (중복)", solution: "주소 재설정" },
+        { brand: "Samsung", code: "E216", cause: "실내기 갯수 설정 에러", solution: "설치된 실내기 수 확인" },
+        { brand: "Samsung", code: "E217", cause: "실외기 옵션 스위치 설정 에러", solution: "딥 스위치 확인" },
+        { brand: "Samsung", code: "E218", cause: "실내기 배관 연결 에러", solution: "배관 연결 상태 확인" },
+        { brand: "Samsung", code: "E219", cause: "실외기 온도 센서 오차", solution: "센서 교체" },
+        { brand: "Samsung", code: "E220", cause: "실외기 난방 배관 센서 에러", solution: "센서 점검" },
+        { brand: "Samsung", code: "E221", cause: "실외 온도 센서 에러", solution: "실외기 뒷면 온도 센서 점검" },
+        { brand: "Samsung", code: "E224", cause: "수온 센서 에러", solution: "수온 센서 점검" },
+        { brand: "Samsung", code: "E225", cause: "Main PCB 온도 센서 에러", solution: "PCB 센서 점검" },
+        { brand: "Samsung", code: "E226", cause: "실외기 팬 모터 에러", solution: "팬 모터 확인" },
+        { brand: "Samsung", code: "E231", cause: "응축기 출구 센서 에러", solution: "센서 점검" },
+        { brand: "Samsung", code: "E236", cause: "Cond Out 보조 센서 에러", solution: "센서 점검" },
+        { brand: "Samsung", code: "E237", cause: "응축기 온도 센서 에러", solution: "응축기 센서 커넥터 확인" },
+        { brand: "Samsung", code: "E241", cause: "응축기 센서 이탈", solution: "센서 홀더 고정 확인" },
+        { brand: "Samsung", code: "E242", cause: "히터 제어 에러", solution: "히터 동작 확인" },
+        { brand: "Samsung", code: "E246", cause: "응축기 센서(2) 이탈", solution: "센서 홀더 고정 확인" },
+        { brand: "Samsung", code: "E251", cause: "실외 Discharge 온도 센서 에러", solution: "토출 센서 교체" },
+        { brand: "Samsung", code: "E259", cause: "실외기 기본 센서 에러", solution: "센서 모듈 점검" },
+        { brand: "Samsung", code: "E291", cause: "고압 센서 에러", solution: "고압 센서 점검" },
+        { brand: "Samsung", code: "E296", cause: "저압 센서 에러", solution: "저압 센서 점검" },
+        { brand: "Samsung", code: "E301", cause: "고압 센서 이탈", solution: "고압 센서 체결 확인" },
+        { brand: "Samsung", code: "E302", cause: "고압 스위치 작동", solution: "고압 과상승 확인" },
+        { brand: "Samsung", code: "E303", cause: "저압 스위치 작동", solution: "저압 과하강 확인" },
+        { brand: "Samsung", code: "E306", cause: "저압 센서 이탈", solution: "저압 센서 체결 확인" },
+        { brand: "Samsung", code: "E308", cause: "흡입 센서 에러", solution: "흡입 센서 점검" },
+        { brand: "Samsung", code: "E311", cause: "이중관 센서 에러", solution: "센서 점검" },
+        { brand: "Samsung", code: "E312", cause: "솔레노이드 밸브 에러", solution: "밸브 동작 확인" },
+        { brand: "Samsung", code: "E313", cause: "4way 밸브 에러", solution: "사방변 동작 확인" },
+        { brand: "Samsung", code: "E315", cause: "CT 센서 에러 (Comp 1)", solution: "CT 센서 점검" },
+        { brand: "Samsung", code: "E316", cause: "CT 센서 에러 (Comp 2)", solution: "CT 센서 점검" },
+        { brand: "Samsung", code: "E317", cause: "CT 센서 에러 (Fan)", solution: "CT 센서 점검" },
+        { brand: "Samsung", code: "E320", cause: "실외 OLP 센서 에러", solution: "압축기 과부하 센서 점검" },
+        { brand: "Samsung", code: "E321", cause: "EVI 입구 센서 에러", solution: "EVI 센서 점검" },
+        { brand: "Samsung", code: "E322", cause: "EVI 출구 센서 에러", solution: "EVI 센서 점검" },
+        { brand: "Samsung", code: "E323", cause: "흡입 센서(2) 에러", solution: "센서 점검" },
+        { brand: "Samsung", code: "E324", cause: "Fan Motor 전류 센서 에러", solution: "전류 센서 점검" },
+        { brand: "Samsung", code: "E325", cause: "Fan2 Motor 전류 센서 에러", solution: "전류 센서 점검" },
+        { brand: "Samsung", code: "E326", cause: "전체 흡입 센서 에러", solution: "센서 점검" },
+        { brand: "Samsung", code: "E330", cause: "배관 센서 이탈(입구)", solution: "센서 고정 확인" },
+        { brand: "Samsung", code: "E331", cause: "배관 센서 이탈 (1번)", solution: "센서 고정 확인" },
+        { brand: "Samsung", code: "E332", cause: "배관 센서 이탈 (2번)", solution: "센서 고정 확인" },
+        { brand: "Samsung", code: "E333", cause: "배관 센서 이탈 (3번)", solution: "센서 고정 확인" },
+        { brand: "Samsung", code: "E334", cause: "배관 센서 이탈 (4번)", solution: "센서 고정 확인" },
+        { brand: "Samsung", code: "E335", cause: "배관 센서 이탈(출구)", solution: "센서 고정 확인" },
+        { brand: "Samsung", code: "E336", cause: "배관 출구 센서 이탈 (1번)", solution: "센서 고정 확인" },
+        { brand: "Samsung", code: "E337", cause: "배관 출구 센서 이탈 (2번)", solution: "센서 고정 확인" },
+        { brand: "Samsung", code: "E338", cause: "배관 출구 센서 이탈 (3번)", solution: "센서 고정 확인" },
+        { brand: "Samsung", code: "E339", cause: "배관 출구 센서 이탈 (4번)", solution: "센서 고정 확인" },
+        { brand: "Samsung", code: "E346", cause: "실외 팬2 기동 실패", solution: "팬 모터/이물질 확인" },
+        { brand: "Samsung", code: "E358", cause: "실외기 인버터 통신 불량", solution: "통신선 점검" },
+        { brand: "Samsung", code: "E361", cause: "인버터2 기동 실패", solution: "압축기2 점검" },
+        { brand: "Samsung", code: "E364", cause: "인버터2 과전류", solution: "압축기2/PCB 점검" },
+        { brand: "Samsung", code: "E375", cause: "방열판 과열 (팬1)", solution: "방열판 청소" },
+        { brand: "Samsung", code: "E376", cause: "방열판 과열 (팬2)", solution: "방열판 청소" },
+        { brand: "Samsung", code: "E380", cause: "실외기 밸브 제어 에러", solution: "밸브 점검" },
+        { brand: "Samsung", code: "E381", cause: "인버터 1 과열", solution: "방열판 확인" },
+        { brand: "Samsung", code: "E382", cause: "인버터 2 과열", solution: "방열판 확인" },
+        { brand: "Samsung", code: "E389", cause: "팬2 과부하 에러", solution: "팬 모터/구속 확인" },
+        { brand: "Samsung", code: "E398", cause: "실외기 EEPROM 데이터 에러", solution: "PCB 교체" },
+        { brand: "Samsung", code: "E399", cause: "Fan2 방열판 센서 에러", solution: "방열판 온도 센서 점검" },
+        { brand: "Samsung", code: "E401", cause: "실내기 동결 감지", solution: "필터 청소 및 냉매 확인" },
+        { brand: "Samsung", code: "E402", cause: "실외기 동결 감지 (난방)", solution: "제상 운전 확인" },
+        { brand: "Samsung", code: "E403", cause: "실외 동결 검지 (Comp Down)", solution: "열교환기 결빙, 냉매 부족 확인" },
+        { brand: "Samsung", code: "E404", cause: "실외기 과부하 보호", solution: "실외기실 환기, 먼지 청소" },
+        { brand: "Samsung", code: "E405", cause: "인버터 압축기 과부하", solution: "과부하 운전 점검" },
+        { brand: "Samsung", code: "E406", cause: "정속 압축기 과부하", solution: "과부하 운전 점검" },
+        { brand: "Samsung", code: "E407", cause: "고압 보호 제어", solution: "고압 상승/응축기 막힘" },
+        { brand: "Samsung", code: "E408", cause: "고압 보호 제어 2", solution: "고압 확인" },
+        { brand: "Samsung", code: "E409", cause: "고압 보호 제어 3", solution: "고압 확인" },
+        { brand: "Samsung", code: "E410", cause: "저압 보호 제어", solution: "냉매 부족/누설 탐지" },
+        { brand: "Samsung", code: "E411", cause: "저압 보호 제어 2", solution: "저압 확인" },
+        { brand: "Samsung", code: "E412", cause: "저압 보호 제어 3", solution: "저압 확인" },
+        { brand: "Samsung", code: "E413", cause: "압축기 보호 제어 (Sump)", solution: "압축기 확인" },
+        { brand: "Samsung", code: "E414", cause: "압축기 보호 제어 (Sump 2)", solution: "압축기 확인" },
+        { brand: "Samsung", code: "E415", cause: "압축기 보호 제어 (Sump 3)", solution: "압축기 확인" },
+        { brand: "Samsung", code: "E416", cause: "실외기 토출 온도 과상승", solution: "냉매 부족, EEV 막힘" },
+        { brand: "Samsung", code: "E417", cause: "토출 온도 과상승 2", solution: "냉매/EEV 점검" },
+        { brand: "Samsung", code: "E418", cause: "토출 온도 과상승 3", solution: "냉매/EEV 점검" },
+        { brand: "Samsung", code: "E419", cause: "EEV1 열림 에러", solution: "EEV 동작/코일 확인" },
+        { brand: "Samsung", code: "E420", cause: "전동변 2 열림 에러", solution: "전동변 점검" },
+        { brand: "Samsung", code: "E421", cause: "전동변 3 열림 에러", solution: "전동변 점검" },
+        { brand: "Samsung", code: "E422", cause: "EEV 닫힘(막힘) 에러", solution: "EEV 교체/배관 막힘" },
+        { brand: "Samsung", code: "E423", cause: "전동변 2 닫힘 에러", solution: "전동변 점검" },
+        { brand: "Samsung", code: "E424", cause: "전동변 3 닫힘 에러", solution: "전동변 점검" },
+        { brand: "Samsung", code: "E425", cause: "3상 전원 오결선/역상", solution: "R-S-T 상 배선 순서 변경" },
+        { brand: "Samsung", code: "E426", cause: "역상 검지 2", solution: "전원상 확인" },
+        { brand: "Samsung", code: "E427", cause: "역상 검지 3", solution: "전원상 확인" },
+        { brand: "Samsung", code: "E428", cause: "압축비 에러", solution: "냉매량/압축기 확인" },
+        { brand: "Samsung", code: "E429", cause: "압축비 에러 2", solution: "사이클 점검" },
+        { brand: "Samsung", code: "E430", cause: "압축비 에러 3", solution: "사이클 점검" },
+        { brand: "Samsung", code: "E431", cause: "균유 밸브 1 에러", solution: "밸브 점검" },
+        { brand: "Samsung", code: "E432", cause: "균유 밸브 2 에러", solution: "밸브 점검" },
+        { brand: "Samsung", code: "E433", cause: "균유 밸브 3 에러", solution: "밸브 점검" },
+        { brand: "Samsung", code: "E434", cause: "균유 밸브 열림 고착", solution: "밸브 교체" },
+        { brand: "Samsung", code: "E435", cause: "유량 스위치 에러", solution: "유량 점검" },
+        { brand: "Samsung", code: "E436", cause: "열교환기 동파 방지", solution: "동파 주의" },
+        { brand: "Samsung", code: "E437", cause: "균유 밸브 닫힘 고착", solution: "밸브 교체" },
+        { brand: "Samsung", code: "E438", cause: "EVI EEV 누설", solution: "EEV 점검" },
+        { brand: "Samsung", code: "E439", cause: "냉매 누설 의심", solution: "누설 탐지" },
+        { brand: "Samsung", code: "E440", cause: "난방 금지 (외기 온도 높음)", solution: "고장 아님. 날씨가 더움" },
+        { brand: "Samsung", code: "E441", cause: "냉방 금지 (외기 온도 낮음)", solution: "고장 아님. 날씨가 추움" },
+        { brand: "Samsung", code: "E442", cause: "난방 모드 냉매 충전 금지", solution: "모드 확인" },
+        { brand: "Samsung", code: "E443", cause: "저압 기동 금지", solution: "압력 확인" },
+        { brand: "Samsung", code: "E445", cause: "크랭크케이스 히터 에러", solution: "히터 점검" },
+        { brand: "Samsung", code: "E446", cause: "팬 1 기동 실패", solution: "팬 모터 확인" },
+        { brand: "Samsung", code: "E447", cause: "팬 1 배선 에러", solution: "배선 확인" },
+        { brand: "Samsung", code: "E448", cause: "팬 1 구속 에러", solution: "이물질 확인" },
+        { brand: "Samsung", code: "E449", cause: "중간압 센서 에러", solution: "센서 점검" },
+        { brand: "Samsung", code: "E450", cause: "응축기 고온 보호", solution: "응축기 청소" },
+        { brand: "Samsung", code: "E451", cause: "저압 스위치 보호", solution: "저압 확인" },
+        { brand: "Samsung", code: "E452", cause: "순시 정전 감지", solution: "전원 확인" },
+        { brand: "Samsung", code: "E453", cause: "팬 1 과열", solution: "팬 모터 확인" },
+        { brand: "Samsung", code: "E454", cause: "팬 RPM 에러", solution: "팬 모터 점검" },
+        { brand: "Samsung", code: "E455", cause: "팬 IPM 과열", solution: "방열판 청소" },
+        { brand: "Samsung", code: "E456", cause: "팬 과전류", solution: "팬 모터 확인" },
+        { brand: "Samsung", code: "E457", cause: "팬 역회전 감지", solution: "역풍 주의" },
+        { brand: "Samsung", code: "E458", cause: "실외기 Fan Motor 에러", solution: "팬 모터 및 강풍 확인" },
+        { brand: "Samsung", code: "E459", cause: "IPM Fault (Fan)", solution: "팬 IPM 점검" },
+        { brand: "Samsung", code: "E460", cause: "통신/전원 오결선", solution: "배선 확인" },
+        { brand: "Samsung", code: "E461", cause: "인버터 압축기 기동 실패", solution: "압축기 전원선 및 고착 확인" },
+        { brand: "Samsung", code: "E462", cause: "실외기 입력 전류 과다", solution: "과부하 운전 점검" },
+        { brand: "Samsung", code: "E463", cause: "OLP 과열 보호", solution: "냉매 부족/과부하" },
+        { brand: "Samsung", code: "E464", cause: "IPM 모듈 과전류 (DC Peak)", solution: "설치환경, 나사조임, PCB 점검" },
+        { brand: "Samsung", code: "E465", cause: "압축기 과부하", solution: "실외기 막힘/냉매 과다" },
+        { brand: "Samsung", code: "E466", cause: "DC 링크 전압 에러", solution: "입력 전압/리액터 확인" },
+        { brand: "Samsung", code: "E467", cause: "압축기 배선 미결선", solution: "압축기 단자 체결 확인" },
+        { brand: "Samsung", code: "E468", cause: "전류 센서 에러", solution: "실외기 PCB 점검" },
+        { brand: "Samsung", code: "E469", cause: "DC 전압 센서 에러", solution: "실외기 PCB 점검" },
+        { brand: "Samsung", code: "E470", cause: "실외기 EEPROM 에러", solution: "Main PCB 교체" },
+        { brand: "Samsung", code: "E471", cause: "OTP 에러", solution: "실외기 PCB 교체" },
+        { brand: "Samsung", code: "E472", cause: "제로 크로싱 에러", solution: "전원 노이즈 확인" },
+        { brand: "Samsung", code: "E473", cause: "압축기 구속 에러", solution: "압축기 확인" },
+        { brand: "Samsung", code: "E474", cause: "방열판 센서 에러", solution: "IGBT/방열판 센서 점검" },
+        { brand: "Samsung", code: "E475", cause: "실외 팬2 에러", solution: "팬 모터/PCB 확인" },
+        { brand: "Samsung", code: "E476", cause: "4way 밸브 고장", solution: "사방변 확인" },
+        { brand: "Samsung", code: "E477", cause: "액냉매 유입 방지", solution: "과열도 확인" },
+        { brand: "Samsung", code: "E478", cause: "팬 1 과전류", solution: "팬 모터 확인" },
+        { brand: "Samsung", code: "E479", cause: "4way 밸브 오결선", solution: "배선 확인" },
+        { brand: "Samsung", code: "E480", cause: "정속형 냉매 누설", solution: "누설 탐지" },
+        { brand: "Samsung", code: "E481", cause: "압축기 1 기동 에러", solution: "기동 콘덴서/마그네트 확인" },
+        { brand: "Samsung", code: "E482", cause: "압축기 2 기동 에러", solution: "기동 콘덴서/마그네트 확인" },
+        { brand: "Samsung", code: "E483", cause: "AC 과전압 보호", solution: "입력 전압 확인" },
+        { brand: "Samsung", code: "E484", cause: "입력 과전류 보호", solution: "실외기 과부하 점검" },
+        { brand: "Samsung", code: "E485", cause: "입력 전류 센서 에러", solution: "센서 점검" },
+        { brand: "Samsung", code: "E486", cause: "팬 1 전압 에러", solution: "전압 확인" },
+        { brand: "Samsung", code: "E487", cause: "팬 1 홀센서 에러", solution: "홀센서 점검" },
+        { brand: "Samsung", code: "E488", cause: "입력 전압 센서 에러", solution: "센서 점검" },
+        { brand: "Samsung", code: "E490", cause: "기동 금지(온도)", solution: "압축기 예열 대기 중" },
+        { brand: "Samsung", code: "E491", cause: "팬 PCB 에러", solution: "PCB 교체" },
+        { brand: "Samsung", code: "E492", cause: "팬 1 과열 보호", solution: "팬 모터 확인" },
+        { brand: "Samsung", code: "E493", cause: "팬 1 전류 센서 에러", solution: "센서 점검" },
+        { brand: "Samsung", code: "E494", cause: "팬 2 구속 에러", solution: "이물질 확인" },
+        { brand: "Samsung", code: "E495", cause: "팬 2 과열", solution: "팬 모터 확인" },
+        { brand: "Samsung", code: "E496", cause: "팬 1 DC 전압 에러", solution: "전압 확인" },
+        { brand: "Samsung", code: "E497", cause: "팬 2 과전류", solution: "팬 모터 확인" },
+        { brand: "Samsung", code: "E498", cause: "팬 2 IPM 과열", solution: "방열판 청소" },
+        { brand: "Samsung", code: "E499", cause: "팬 1 방열판 센서 에러", solution: "센서 점검" },
+        { brand: "Samsung", code: "E500", cause: "IPM 과열", solution: "방열판 청소/팬 동작 확인" },
+        { brand: "Samsung", code: "E503", cause: "서비스 밸브 닫힘", solution: "밸브 개방 확인" },
+        { brand: "Samsung", code: "E504", cause: "압축기 기동 실패", solution: "기동 부품/압축기 점검" },
+        { brand: "Samsung", code: "E505", cause: "고압 센서 에러", solution: "센서/커넥터 점검" },
+        { brand: "Samsung", code: "E506", cause: "저압 센서 에러", solution: "센서/커넥터 점검" },
+        { brand: "Samsung", code: "E507", cause: "스마트 인스톨 모드", solution: "시운전 중" },
+        { brand: "Samsung", code: "E508", cause: "스마트 인스톨 미설치", solution: "시운전 모드 진입" },
+        { brand: "Samsung", code: "E509", cause: "실외기 시운전 미완료", solution: "시운전 재실행" },
+        { brand: "Samsung", code: "E510", cause: "실내기 시운전 미완료", solution: "시운전 재실행" },
+        { brand: "Samsung", code: "E515", cause: "컨트롤 박스 과열", solution: "방열 팬 확인" },
+        { brand: "Samsung", code: "E516", cause: "컨트롤 박스 팬 에러", solution: "팬 점검" },
+        { brand: "Samsung", code: "E520", cause: "인버터 PCB 에러", solution: "PCB 교체" },
+        { brand: "Samsung", code: "E521", cause: "인버터 주변 회로 에러", solution: "회로 점검" },
+        { brand: "Samsung", code: "E522", cause: "인버터 2 PCB 에러", solution: "PCB 교체" },
+        { brand: "Samsung", code: "E523", cause: "인버터 2 주변 회로 에러", solution: "회로 점검" },
+        { brand: "Samsung", code: "E524", cause: "팬 PCB 에러", solution: "PCB 교체" },
+        { brand: "Samsung", code: "E525", cause: "팬 주변 회로 에러", solution: "회로 점검" },
+        { brand: "Samsung", code: "E534", cause: "DC Peak (난방)", solution: "전압 및 과부하 확인" },
+        { brand: "Samsung", code: "E535", cause: "압축기 과부하 (난방)", solution: "과부하 확인" },
+        { brand: "Samsung", code: "E537", cause: "고압 예측 제어 에러", solution: "센서 및 사이클 점검" },
+        { brand: "Samsung", code: "E540", cause: "사방변 절환 에러", solution: "사방변 동작 확인" },
+        { brand: "Samsung", code: "E541", cause: "냉난방 동시 운전 에러", solution: "모드 통일" },
+        { brand: "Samsung", code: "E551", cause: "제상 운전 중", solution: "정상 동작" },
+        { brand: "Samsung", code: "E552", cause: "토출 압력 저하", solution: "냉매 부족/압축기 확인" },
+        { brand: "Samsung", code: "E554", cause: "냉매 부족 에러", solution: "냉매 누설 탐지 및 충전" },
+        { brand: "Samsung", code: "E555", cause: "오일 회수 운전", solution: "정상 동작" },
+        { brand: "Samsung", code: "E556", cause: "용량 불일치", solution: "실내외기 마력수/조합 확인" },
+        { brand: "Samsung", code: "E557", cause: "DPM 옵션 에러", solution: "DPM 스위치/옵션 확인" },
+        { brand: "Samsung", code: "E559", cause: "운전 정지(상태)", solution: "실내기 점검 필요" },
+        { brand: "Samsung", code: "E560", cause: "옵션 스위치 에러", solution: "냉난방 선택 스위치 등 확인" },
+        { brand: "Samsung", code: "E562", cause: "실외기 옵션 에러 (중복)", solution: "옵션 재설정" },
+        { brand: "Samsung", code: "E563", cause: "버전 불일치", solution: "실내외기 펌웨어 확인" },
+        { brand: "Samsung", code: "E565", cause: "압축기 배선 오결선", solution: "배선 확인" },
+        { brand: "Samsung", code: "E570", cause: "부트 코드 에러", solution: "PCB 교체" },
+        { brand: "Samsung", code: "E573", cause: "실외기 조합 에러", solution: "1:1 / 멀티 배관 조합 확인" },
+        { brand: "Samsung", code: "E574", cause: "냉매 완전 누설", solution: "냉매 누설 부위 수리" },
+        { brand: "Samsung", code: "E575", cause: "냉매 누설(3차)", solution: "배관 누설 수리" },
+        { brand: "Samsung", code: "E590", cause: "인버터 EEPROM 에러", solution: "인버터 PCB 교체" },
+        { brand: "Samsung", code: "E591", cause: "인버터 2 통신 에러", solution: "통신선 확인" },
+        { brand: "Samsung", code: "E592", cause: "인버터 3 통신 에러", solution: "통신선 확인" },
+        { brand: "Samsung", code: "E593", cause: "인버터 4 통신 에러", solution: "통신선 확인" },
+        { brand: "Samsung", code: "E594", cause: "팬 1 통신 에러", solution: "통신선 확인" },
+        { brand: "Samsung", code: "E595", cause: "팬 2 통신 에러", solution: "통신선 확인" },
+        { brand: "Samsung", code: "E596", cause: "팬 3 통신 에러", solution: "통신선 확인" },
+        { brand: "Samsung", code: "E601", cause: "유선액정 ↔ 실내기 통신에러", solution: "통신선 연결 확인" },
+        { brand: "Samsung", code: "E602", cause: "유선 리모컨 마스터/슬레이브 에러", solution: "설정 확인" },
+        { brand: "Samsung", code: "E604", cause: "유선액정 트래킹 에러", solution: "통신선 노이즈 및 연결 확인" },
+        { brand: "Samsung", code: "E610", cause: "중계기 통신 에러", solution: "통신선 확인" },
+        { brand: "Samsung", code: "E613", cause: "중계기-DMS 통신", solution: "통신선 확인" },
+        { brand: "Samsung", code: "E614", cause: "전력량계 통신 에러", solution: "통신선 확인" },
+        { brand: "Samsung", code: "E615", cause: "중계기-실내기 통신", solution: "통신선 확인" },
+        { brand: "Samsung", code: "E616", cause: "실외기 통신 에러 (중계기)", solution: "통신선 확인" },
+        { brand: "Samsung", code: "E618", cause: "실내기 최대설치 초과", solution: "실내기 대수 확인" },
+        { brand: "Samsung", code: "E620", cause: "섭씨/화씨 설정오류", solution: "Dip 스위치 확인" },
+        { brand: "Samsung", code: "E621", cause: "리모컨 옵션 에러", solution: "옵션 재설정" },
+        { brand: "Samsung", code: "E625", cause: "DMS 통신 에러", solution: "통신선 확인" },
+        { brand: "Samsung", code: "E628", cause: "DMS-중계기 통신 에러", solution: "통신선 확인" },
+        { brand: "Samsung", code: "E629", cause: "DDC 통신 에러", solution: "통신선 확인" },
+        { brand: "Samsung", code: "E630", cause: "ERV 옵션 에러", solution: "옵션 재설정" },
+        { brand: "Samsung", code: "E634", cause: "중계기 주소 에러", solution: "주소 재설정" },
+        { brand: "Samsung", code: "E638", cause: "EHS 대수 설정 에러", solution: "설치 옵션 확인" },
+        { brand: "Samsung", code: "E653", cause: "온도 센서 통합 에러", solution: "센서 점검" },
+        { brand: "Samsung", code: "E654", cause: "댐퍼 에러 (ERV)", solution: "댐퍼 모터 및 PCB 점검" },
+        { brand: "Samsung", code: "E696", cause: "1차 냉매누설검지", solution: "냉매 누설 의심" },
+        { brand: "Samsung", code: "E896", cause: "EHS 히터 센서 에러", solution: "센서 점검" },
+        { brand: "Samsung", code: "E899", cause: "EHS 출수 센서 에러", solution: "센서 점검" },
+        { brand: "Samsung", code: "E901", cause: "EHS 입수 센서 에러", solution: "센서 점검" },
+        { brand: "Samsung", code: "E902", cause: "EHS 입수 센서 에러", solution: "센서 점검" },
+        { brand: "Samsung", code: "E903", cause: "EHS 출수 센서 에러", solution: "센서 점검" },
+        { brand: "Samsung", code: "E904", cause: "EHS 물탱크 센서 에러", solution: "물탱크 온도 센서 점검" },
+        { brand: "Samsung", code: "E907", cause: "EHS 동파보호 에러", solution: "수배관 동파 주의" },
+        { brand: "Samsung", code: "E911", cause: "Flow 스위치 열림 에러", solution: "유량 부족 또는 펌프 고장" },
+        { brand: "Samsung", code: "E912", cause: "유량 부족 (EHS)", solution: "펌프 및 유량 확인" },
+        { brand: "Samsung", code: "E917", cause: "EHS 물탱크 설정 에러", solution: "옵션 재설정" },
+        { brand: "Samsung", code: "E918", cause: "펌프 동작 에러", solution: "펌프 접점 불량 확인" },
+        { brand: "Samsung", code: "E920", cause: "FSV SD 데이터 오류", solution: "초기화 필요" },
+        { brand: "Samsung", code: "E998", cause: "블루투스 페어링 에러", solution: "재연결 시도" },
+        { brand: "Samsung", code: "P701", cause: "실내기 플로트 스위치 감지", solution: "배수 펌프 가동 중 (정상)" },
+        { brand: "Samsung", code: "P702", cause: "실내 전동변 닫힘 1차", solution: "초기 기동 중 (정상)" },
+        { brand: "Samsung", code: "P703", cause: "전동변 열림(1차)", solution: "초기 기동 중 (정상)" },
+        { brand: "Samsung", code: "P704", cause: "EHS 멸균 운전", solution: "정상 동작" },
+        { brand: "Samsung", code: "P720", cause: "실외 전동변 열림", solution: "시운전 모드 (정상)" },
+        { brand: "Samsung", code: "P722", cause: "실외 전동변 닫힘", solution: "시운전 모드 (정상)" },
+        { brand: "Samsung", code: "P797", cause: "2차 냉매누설 (타 실내기)", solution: "다른 실내기 누설 확인" }
+    ];
+
+    // [LG전자 데이터 전체]
+    const lgData = [
+        { brand: "LG", code: "CH01", cause: "실내기 공기 온도 센서 불량", solution: "센서 커넥터 확인, 저항값(10kΩ) 측정" },
+        { brand: "LG", code: "CH02", cause: "실내기 배관입구 온도 센서 불량", solution: "센서 저항값(5kΩ) 측정 및 교체" },
+        { brand: "LG", code: "CH03", cause: "유선 리모컨 통신 불량", solution: "리모컨 선 단선, 체결 상태 확인" },
+        { brand: "LG", code: "CH04", cause: "드레인 펌프 불량 / 만수", solution: "드레인 펌프 작동 및 배수관 확인" },
+        { brand: "LG", code: "CH05", cause: "실외기-실내기 통신 불량", solution: "전원 리셋, 통신선(3번) 확인" },
+        { brand: "LG", code: "CH06", cause: "실내기 배관 출구 센서 불량", solution: "출구 센서 점검(5kΩ)" },
+        { brand: "LG", code: "CH07", cause: "이질 운전 (냉난방 혼용)", solution: "모든 실내기 운전 모드 통일" },
+        { brand: "LG", code: "CH09", cause: "실내기 EEPROM 불량", solution: "실내기 PCB 점검" },
+        { brand: "LG", code: "CH10", cause: "실내기 팬 모터 불량", solution: "팬 모터 구속, 커넥터 확인" },
+        { brand: "LG", code: "CH12", cause: "실내기 중간 배관 센서 불량", solution: "센서 점검" },
+        { brand: "LG", code: "CH13", cause: "실내기 토출 센서 불량", solution: "센서 점검" },
+        { brand: "LG", code: "CH15", cause: "실내기 팬 동작 불량 (E.S.P)", solution: "팬 모터 및 풍량 설정 확인" },
+        { brand: "LG", code: "CH17", cause: "실내기 난방 과열", solution: "필터 청소 및 과부하 확인" },
+        { brand: "LG", code: "CH18", cause: "실내기 플로트 스위치 에러", solution: "배수 펌프 및 수위 확인" },
+        { brand: "LG", code: "CH19", cause: "실내기 퓨즈 단선", solution: "PCB 퓨즈 교체" },
+        { brand: "LG", code: "CH20", cause: "EEV 구속 에러", solution: "밸브 및 코일 점검" },
+        { brand: "LG", code: "CH21", cause: "인버터 압축기 IPM Fault", solution: "실외기 방열판 청소, IPM 점검" },
+        { brand: "LG", code: "CH22", cause: "입력 과전류 에러", solution: "입력 전압 및 PCB 점검" },
+        { brand: "LG", code: "CH23", cause: "DC Link 저전압", solution: "입력 전압 220V 확인, 콘덴서 점검" },
+        { brand: "LG", code: "CH24", cause: "고압/저압 스위치 작동", solution: "냉매 과충전, 밸브 잠김 확인" },
+        { brand: "LG", code: "CH26", cause: "인버터 압축기 기동 실패", solution: "압축기 단자 및 고착 확인" },
+        { brand: "LG", code: "CH29", cause: "인버터 압축기 과전류", solution: "압축기 불량, 냉매 과다 확인" },
+        { brand: "LG", code: "CH30", cause: "인버터 압축기 과열", solution: "냉매 및 사이클 점검" },
+        { brand: "LG", code: "CH31", cause: "CT 센서 감지 전류 낮음", solution: "냉매 부족 또는 압축기 확인" },
+        { brand: "LG", code: "CH32", cause: "인버터 토출온도 과상승", solution: "냉매 부족, LEV 불량 확인" },
+        { brand: "LG", code: "CH33", cause: "정속 압축기 토출온도 과상승", solution: "냉매 부족, 배관 막힘 확인" },
+        { brand: "LG", code: "CH34", cause: "고압 과다상승", solution: "실외기 팬, 응축기 오염 확인" },
+        { brand: "LG", code: "CH35", cause: "저압 과다하강", solution: "냉매 부족, 배관 막힘 확인" },
+        { brand: "LG", code: "CH36", cause: "저압축비 에러", solution: "냉매 누설 및 압축기 불량 확인" },
+        { brand: "LG", code: "CH37", cause: "압축기 압축비 에러", solution: "냉매 사이클 점검" },
+        { brand: "LG", code: "CH38", cause: "냉매 누설 감지", solution: "전체 배관 누설 탐지" },
+        { brand: "LG", code: "CH39", cause: "실외기 PCB 통신 에러", solution: "PCB 간 통신선 확인" },
+        { brand: "LG", code: "CH41", cause: "인버터 토출 센서 불량", solution: "토출 센서(200kΩ) 점검" },
+        { brand: "LG", code: "CH44", cause: "실외 공기온도 센서 불량", solution: "실외 센서(10kΩ) 점검" },
+        { brand: "LG", code: "CH45", cause: "열교환기 온도센서 불량", solution: "응축기 센서(5kΩ) 점검" },
+        { brand: "LG", code: "CH53", cause: "실내외기 통신 불량", solution: "실외기 전원 및 통신선 점검" },
+        { brand: "LG", code: "CH55", cause: "실외기 설정 에러", solution: "딥 스위치 확인" },
+        { brand: "LG", code: "CH56", cause: "실외기 용량 설정 에러", solution: "EEPROM 확인" },
+        { brand: "LG", code: "CH58", cause: "실외기 위상 에러", solution: "전원 결선 확인" },
+        { brand: "LG", code: "CH59", cause: "실외기 설치 에러 (냉매)", solution: "냉매 충전량 확인" },
+        { brand: "LG", code: "CH60", cause: "실외기 EEPROM 불량", solution: "실외기 PCB 교체" },
+        { brand: "LG", code: "CH61", cause: "응축기 배관 과열", solution: "실외기 열교환기 물청소" },
+        { brand: "LG", code: "CH63", cause: "실외기 응축 온도 과다 저하", solution: "팬 제어 및 센서 확인" },
+        { brand: "LG", code: "CH64", cause: "실외기 과냉각 이상", solution: "냉매 및 밸브 확인" },
+        { brand: "LG", code: "CH66", cause: "실외기 통신 배선 오결선", solution: "배선 확인" },
+        { brand: "LG", code: "CH67", cause: "실외기 팬 구속", solution: "팬 모터 이물질 제거" },
+        { brand: "LG", code: "CH68", cause: "실외기 팬 모터 2 구속", solution: "팬 모터 확인" },
+        { brand: "LG", code: "CH69", cause: "실외기 팬 모터 2 센서 에러", solution: "센서 점검" },
+        { brand: "LG", code: "CH70", cause: "압축기 운전 제한", solution: "운전 조건 확인" },
+        { brand: "LG", code: "CH72", cause: "사방변 동작 에러", solution: "사방변 확인" },
+        { brand: "LG", code: "CH74", cause: "실외기 상 결상 (역상)", solution: "전원선 확인" },
+        { brand: "LG", code: "CH78", cause: "실외기 팬 과부하", solution: "팬 모터 확인" },
+        { brand: "LG", code: "CH80", cause: "실외기 EEPROM 데이터 에러", solution: "PCB 교체" },
+        { brand: "LG", code: "CH81", cause: "실외기 인버터 PCB 에러", solution: "PCB 교체" },
+        { brand: "LG", code: "CH82", cause: "실외기 통신 모듈 에러", solution: "통신 모듈 점검" },
+        { brand: "LG", code: "CH83", cause: "실외기 소음 저감 모드", solution: "설정 확인" },
+        { brand: "LG", code: "CH84", cause: "실외기 시운전 미완료", solution: "시운전 실행" },
+        { brand: "LG", code: "CH85", cause: "실외기 냉매 누설 (압력)", solution: "누설 탐지" },
+        { brand: "LG", code: "CH87", cause: "실외기 냉매 과충전", solution: "냉매량 확인" },
+        { brand: "LG", code: "CH88", cause: "실외기 압축기 구속", solution: "압축기 확인" },
+        { brand: "LG", code: "CH89", cause: "실외기 오일 회수 운전", solution: "정상 동작" },
+        { brand: "LG", code: "CH90", cause: "실외기 밸브 제어 에러", solution: "밸브 확인" },
+        { brand: "LG", code: "CH91", cause: "실외기 사이클 이상", solution: "전체 점검" },
+        { brand: "LG", code: "CH92", cause: "실외기 과부하 (종합)", solution: "설치 환경 확인" },
+        { brand: "LG", code: "CH93", cause: "실외기 압력 센서 에러", solution: "센서 점검" },
+        { brand: "LG", code: "CH94", cause: "실외기 온도 센서 에러", solution: "센서 점검" },
+        { brand: "LG", code: "CH95", cause: "실외기 통신 에러 (종합)", solution: "통신선 확인" },
+        { brand: "LG", code: "CH96", cause: "실외기 전원 에러", solution: "전원 확인" },
+        { brand: "LG", code: "CH97", cause: "실외기 팬 에러 (종합)", solution: "팬 모터 확인" },
+        { brand: "LG", code: "CH98", cause: "실외기 압축기 에러 (종합)", solution: "압축기 확인" },
+        { brand: "LG", code: "CH99", cause: "기타 시스템 에러", solution: "전체 점검 요망" },
+        { brand: "LG", code: "CH101", cause: "Sub 실내기 통신 에러", solution: "통신선 확인" },
+        { brand: "LG", code: "CH102", cause: "Sub 실내기 센서 에러", solution: "센서 확인" },
+        { brand: "LG", code: "CH103", cause: "Sub 실내기 팬 에러", solution: "팬 모터 확인" },
+        { brand: "LG", code: "CH104", cause: "Sub 실내기 펌프 에러", solution: "펌프 확인" },
+        { brand: "LG", code: "CH105", cause: "Sub 실내기 기타 에러", solution: "전체 점검" },
+        { brand: "LG", code: "CH110", cause: "제상 운전 중", solution: "정상 동작" },
+        { brand: "LG", code: "CH111", cause: "오일 회수 중", solution: "정상 동작" },
+        { brand: "LG", code: "CH112", cause: "펌프 다운 중", solution: "정상 동작" },
+        { brand: "LG", code: "CH116", cause: "저압 스위치 에러", solution: "스위치 점검" },
+        { brand: "LG", code: "CH117", cause: "고압 스위치 에러", solution: "스위치 점검" },
+        { brand: "LG", code: "CH118", cause: "과냉각 센서 에러", solution: "센서 점검" },
+        { brand: "LG", code: "CH119", cause: "액관 온도 과다", solution: "냉매/사이클 점검" },
+        { brand: "LG", code: "CH150", cause: "시스템 안정화 중", solution: "대기" },
+        { brand: "LG", code: "CH181", cause: "판형 열교환기 센서 에러", solution: "센서 점검" },
+        { brand: "LG", code: "CH182", cause: "판형 열교환기 입구 센서 에러", solution: "센서 점검" },
+        { brand: "LG", code: "CH183", cause: "판형 열교환기 출구 센서 에러", solution: "센서 점검" },
+        { brand: "LG", code: "CH190", cause: "칠러 수온 에러", solution: "수온 확인" },
+        { brand: "LG", code: "CH191", cause: "칠러 유량 에러", solution: "유량 확인" },
+        { brand: "LG", code: "CH192", cause: "칠러 펌프 에러", solution: "펌프 확인" },
+        { brand: "LG", code: "CH195", cause: "칠러 통신 에러", solution: "통신선 확인" },
+        { brand: "LG", code: "CH201", cause: "배관 탐색 중", solution: "대기" },
+        { brand: "LG", code: "CH202", cause: "배관 탐색 완료", solution: "정상" },
+        { brand: "LG", code: "CH203", cause: "배관 탐색 실패", solution: "재시도" },
+        { brand: "LG", code: "CH230", cause: "모뎀 통신 에러", solution: "모뎀 확인" },
+        { brand: "LG", code: "CH240", cause: "BMS 통신 에러", solution: "통신선 확인" },  
+    { brand: "LG", code: "CH40", cause: "CT 센서 불량", solution: "CT 센서 및 PCB 점검" },
+    { brand: "LG", code: "CH42", cause: "저압 센서 불량", solution: "저압 센서 및 커넥터 확인" },
+    { brand: "LG", code: "CH43", cause: "고압 센서 불량", solution: "고압 센서 및 커넥터 확인" },
+    { brand: "LG", code: "CH48", cause: "출구 배관 센서 불량", solution: "배관 센서 점검" },
+    { brand: "LG", code: "CH49", cause: "IPM 온도 센서 불량", solution: "IPM 센서 점검" },
+    { brand: "LG", code: "CH52", cause: "인버터 통신 불량", solution: "인버터 PCB 및 통신선 점검" },
+    { brand: "LG", code: "CH57", cause: "통신 불량 (메인-인버터)", solution: "통신선 및 PCB 점검" },
+    { brand: "LG", code: "CH73", cause: "순간 과전류 에러", solution: "압축기 및 입력 전압 점검" },
+    { brand: "LG", code: "CH75", cause: "팬 CT 센서 불량", solution: "팬 PCB 점검" },
+    { brand: "LG", code: "CH76", cause: "팬 DC 링크 고전압", solution: "팬 PCB 및 전압 점검" },
+    { brand: "LG", code: "CH77", cause: "팬 과전류 에러", solution: "팬 모터 구속 및 이물질 확인" },
+    { brand: "LG", code: "CH79", cause: "팬 기동 실패", solution: "팬 모터 및 커넥터 확인" },
+    { brand: "LG", code: "CH100", cause: "제품 불일치 에러", solution: "실내외기 조합 확인" },
+    { brand: "LG", code: "CH113", cause: "액관 온도 센서 불량", solution: "액관 센서 점검" },
+    { brand: "LG", code: "CH114", cause: "과냉각 입구 센서 불량", solution: "센서 점검" },
+    { brand: "LG", code: "CH115", cause: "과냉각 출구 센서 불량", solution: "센서 점검" },
+    { brand: "LG", code: "CH151", cause: "사방변 절환 실패", solution: "사방변 및 코일 확인" },
+    { brand: "LG", code: "CH193", cause: "방열판 온도 과상승", solution: "방열판 청소 및 팬 확인" },
+    { brand: "LG", code: "CH194", cause: "방열판 온도 센서 불량", solution: "센서 점검" },
+    { brand: "LG", code: "CH200", cause: "배관 미탐색 에러", solution: "배관 탐색 운전 실시" },
+    { brand: "LG", code: "CH238", cause: "실외기 통신 불량", solution: "실외기 전원 및 통신선 확인" }
+    ];
+
+    // [캐리어/위니아 및 기타 데이터 전체]
+    const otherData = [
+        { brand: "Carrier", code: "E1", cause: "실내외기 통신 에러", solution: "통신선 확인, PCB 점검" },
+        { brand: "Carrier", code: "E2", cause: "제로 크로싱 에러", solution: "전원 노이즈, PCB 불량" },
+        { brand: "Carrier", code: "E3", cause: "실내기 팬 모터 불량", solution: "팬 모터 및 콘덴서 점검" },
+        { brand: "Carrier", code: "E4", cause: "실내 온도 센서 불량", solution: "센서(10kΩ) 교체" },
+        { brand: "Carrier", code: "E5", cause: "실내 열교환기 센서 불량", solution: "배관 센서 교체" },
+        { brand: "Carrier", code: "E6", cause: "실외기 온도 센서 불량", solution: "실외 센서 점검" },
+        { brand: "Carrier", code: "E7", cause: "실외기 팬 모터 불량", solution: "실외 팬 모터 교체" },
+        { brand: "Carrier", code: "E8", cause: "압축기 과부하", solution: "냉매 부족, 밸브 개방 확인" },
+        { brand: "Carrier", code: "E9", cause: "드레인 펌프 에러", solution: "배수 펌프 및 호스 점검" },
+        { brand: "Carrier", code: "EA", cause: "압축기 과전류 보호", solution: "실외기 전원 및 압축기 점검" },
+        { brand: "Carrier", code: "Eb", cause: "실외기 인버터 모듈 에러", solution: "인버터 PCB 및 방열판 확인" },
+        { brand: "Carrier", code: "Ec", cause: "냉매 누설 감지", solution: "냉매 부족 확인 및 누설 부위 탐지" },
+        { brand: "Carrier", code: "Ed", cause: "실외기 인버터 통신 에러", solution: "실외기 PCB 간 통신선 연결 확인" },
+        { brand: "Carrier", code: "EF", cause: "실외기 팬 모터 2 에러", solution: "하단 팬 모터 점검" },
+        { brand: "Carrier", code: "F1", cause: "실외 온도 센서 에러 (Open/Short)", solution: "실외 센서 교체" },
+        { brand: "Carrier", code: "F2", cause: "실외 응축기 센서 에러", solution: "응축기 센서 교체" },
+        { brand: "Carrier", code: "F3", cause: "실외 토출 온도 센서 에러", solution: "토출 센서 교체" },
+        { brand: "Carrier", code: "P0", cause: "IPM 모듈 보호 제어", solution: "방열판 과열 및 PCB 나사 조임 확인" },
+        { brand: "Carrier", code: "P1", cause: "전압 불안정 (과전압/저전압)", solution: "입력 전압 220V 확인" },
+        { brand: "Carrier", code: "P2", cause: "압축기 상부 온도 과열", solution: "냉매 부족 및 LEV 밸브 확인" },
+        { brand: "Carrier", code: "P3", cause: "실외기 전류 보호 제어", solution: "과부하 운전 및 설치 환경 점검" },
+        { brand: "Carrier", code: "P4", cause: "인버터 압축기 위치 감지 에러", solution: "압축기 단자 연결 및 고착 확인" },
+        { brand: "Carrier", code: "P5", cause: "실외기 응축기 고온 보호", solution: "실외기실 환기 및 열교환기 청소" },
+        { brand: "Winia", code: "E1", cause: "통신 불량", solution: "전원 리셋, 통신선 확인" },
+        { brand: "Winia", code: "E2", cause: "실내 온도 센서 불량", solution: "센서 단선/쇼트 확인" },
+        { brand: "Winia", code: "E3", cause: "실내 배관 센서 불량", solution: "배관 센서 교체" },
+        { brand: "Winia", code: "E4", cause: "실내 팬 모터 에러", solution: "블로우 팬 모터 및 PCB 점검" },
+        { brand: "Winia", code: "E5", cause: "실외기 압축기 과부하", solution: "실외기 환기, 냉매 과다 확인" },
+        { brand: "Winia", code: "E6", cause: "냉매 부족 (저압 에러)", solution: "냉매 누설 탐지 및 완충" },
+        { brand: "Winia", code: "E7", cause: "실외기 동작 제한 (모델 불일치)", solution: "실내외기 모델 조합 확인" },
+        { brand: "Winia", code: "E9", cause: "배수 펌프 에러 (플로트 스위치)", solution: "물 넘침, 배수 호스 꼬임 확인" },
+        { brand: "Winia", code: "F1", cause: "실내 온도 센서 에러", solution: "센서 교체" },
+        { brand: "Winia", code: "F2", cause: "실내 배관 센서 에러", solution: "센서 교체" },
+        { brand: "Winia", code: "F3", cause: "실외기 온도 센서 에러", solution: "센서 연결 확인" },
+        { brand: "Winia", code: "F4", cause: "실외기 배관 센서 에러", solution: "실외 열교환기 센서 점검" },
+        { brand: "Winia", code: "F7", cause: "디스플레이 통신 불량", solution: "디스플레이 PCB 연결선 확인" },
+        { brand: "Winia", code: "U0", cause: "냉매 부족", solution: "누설 수리 후 완충" },
+        { brand: "Winia", code: "UA", cause: "설치 초기화 에러", solution: "시운전 모드 재진입 필요" },
+            // ▼▼▼ [캐리어 누락분: PCB/전압/기동] ▼▼▼
+    { brand: "Carrier", code: "E0", cause: "EEPROM 에러", solution: "PCB 데이터 오류/교체" },
+    { brand: "Carrier", code: "P6", cause: "인버터 저전압", solution: "입력 전압 220V 확인" },
+    { brand: "Carrier", code: "P9", cause: "압축기 기동 실패", solution: "압축기 단자/커넥터 점검" },
+    { brand: "Carrier", code: "F4", cause: "실외 메모리 에러", solution: "실외기 PCB 교체" },
+
+    // ▼▼▼ [위니아 누락분: 구형 통신/팬/옵션] ▼▼▼
+    { brand: "Winia", code: "E0", cause: "통신 에러(구형)", solution: "전원 리셋/통신선 확인" },
+    { brand: "Winia", code: "E8", cause: "실내 팬 에러", solution: "블로우 팬/PCB 점검" },
+    { brand: "Winia", code: "F0", cause: "팬 홀센서 에러", solution: "팬 모터 교체" },
+    { brand: "Winia", code: "U7", cause: "옵션 스위치 에러", solution: "실외기 딥스위치 확인" },
+    { brand: "Winia", code: "U8", cause: "용량 불일치", solution: "실내외기 조합 확인" },
+    { brand: "Winia", code: "U9", cause: "실외 EEPROM 에러", solution: "실외기 PCB 교체" },
+
+    // ▼▼▼ [신규 브랜드: 클라쎄 (구 대우전자)] ▼▼▼
+    { brand: "Classe", code: "E1", cause: "실내 온도 센서", solution: "센서(10kΩ) 점검/교체" },
+    { brand: "Classe", code: "E2", cause: "실내 배관 센서", solution: "센서(5kΩ) 점검/교체" },
+    { brand: "Classe", code: "E3", cause: "실외 팬 모터", solution: "실외 팬/콘덴서 확인" },
+    { brand: "Classe", code: "E4", cause: "냉매 누설/과열", solution: "가스 부족/응축기 막힘" },
+    { brand: "Classe", code: "E5", cause: "압축기 과부하", solution: "실외기 환기/과부하 확인" },
+    { brand: "Classe", code: "E6", cause: "통신 에러", solution: "통신선 연결 확인" },
+    { brand: "Classe", code: "E7", cause: "용량 불일치", solution: "실내외기 모델 확인" },
+    { brand: "Classe", code: "E9", cause: "배수 펌프 에러", solution: "배수 호스/펌프 확인" },
+    { brand: "Classe", code: "H6", cause: "전압 불안정", solution: "입력 전압 확인" },
+    { brand: "Classe", code: "H7", cause: "인버터 과전류", solution: "압축기/PCB 점검" }
+
+    ];
+
+    // [검색 및 화면 표시 함수]
+    function filterCodes() {
+        const input = document.getElementById('searchInput').value.toUpperCase().replace(/\s/g, '');
+        const selectedBrand = document.getElementById('brandSelect').value;
+        const resultDiv = document.getElementById('resultList');
+        resultDiv.innerHTML = "";
+
+        // 모든 데이터 합치기
+        const rawData = [
+            ...samsungData,
+            ...lgData,
+            ...otherData
+        ];
+        
+        // 중복 제거
+        const errorData = Array.from(new Map(rawData.map(item => [item.brand + item.code, item])).values());
+
+        const filtered = errorData.filter(item => {
+            const matchBrand = (selectedBrand === "all") || (item.brand === selectedBrand) || (selectedBrand === "Samsung" && item.brand === "Samsung");
+            const matchCode = item.code.toUpperCase().includes(input) || item.cause.includes(input);
+            return matchBrand && matchCode;
+        });
+
+        if (filtered.length === 0) {
+            resultDiv.innerHTML = "<div class='empty-msg'>검색 결과가 없습니다.<br>코드를 다시 확인해주세요.</div>";
+            return;
+        }
+
+        filtered.forEach(item => {
+            const div = document.createElement("div");
+            div.className = `result-card card-${item.brand.toLowerCase()}`;
+            let badgeClass = `badge-${item.brand.toLowerCase()}`;
+            
+            div.innerHTML = `
+                <div class="card-header">
+                    <span class="brand-badge ${badgeClass}">${item.brand}</span>
+                    <span class="code">${item.code}</span>
+                </div>
+                <div class="cause">원인: ${item.cause}</div>
+                <div class="solution">💡 ${item.solution}</div>
+            `;
+            resultDiv.appendChild(div);
+        });
+    }
+
+    // 초기 실행
+    document.getElementById('resultList').innerHTML = `<div class='empty-msg'>
+        브랜드를 선택하거나 에러 코드를 검색하세요.<br>
+        (삼성, LG, 캐리어, 위니아 통합 데이터 로딩 완료)
+    </div>`;
+    
+    document.getElementById('brandSelect').addEventListener('change', filterCodes);
+</script>
+</body>
+</html>
